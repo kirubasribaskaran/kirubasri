@@ -1,0 +1,22 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}My account | Fortuner Motors{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <p class="eyebrow"><span class="pulse-dot"></span> YOUR FORTUNER ACCOUNT</p>
+    <h1>Good to have you here, <em>{{ user.first_name|default:user.username }}.</em></h1>
+    <p class="account-copy">Your account is ready whenever you are. Explore the showroom or get in touch with our team.</p>
+    <div class="account-panel">
+        <div>
+            <span class="detail-label">ACCOUNT NAME</span>
+            <strong>{{ user.get_full_name|default:user.username }}</strong>
+        </div>
+        <div>
+            <span class="detail-label">EMAIL ADDRESS</span>
+            <strong>{{ user.email }}</strong>
+        </div>
+        <a href="{% url 'showroom' %}" class="button button-primary">Explore showroom <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+{% endblock %}

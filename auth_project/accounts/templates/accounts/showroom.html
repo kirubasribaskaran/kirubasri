@@ -1,0 +1,49 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Showroom | Fortuner Motors{% endblock %}
+
+{% block content %}
+<section class="showroom-hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> FORTUNER MOTORS · EST. FOR THE JOURNEY</p>
+        <h1>Find your<br>kind of <em>freedom.</em></h1>
+        <p class="hero-description">A considered collection for the roads ahead. Browse at your pace, then let our team help you find the right fit.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'register' %}">Start your journey <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+    <div class="hero-art" aria-label="Abstract silhouette of a premium vehicle">
+        <div class="art-glow"></div>
+        <div class="art-label">BUILT FOR<br>THE LONG WAY</div>
+        <div class="car-silhouette"><span></span></div>
+        <div class="art-index">FM / 001</div>
+    </div>
+</section>
+<section class="collection" id="collection">
+    <div class="section-heading">
+        <div><p class="eyebrow">THE SHOWROOM</p><h2>Considered. Capable. <em>Yours.</em></h2></div>
+        <span class="collection-note">A new point of view on every drive.</span>
+    </div>
+    <div class="collection-grid">
+        <article class="vehicle-card">
+            <span class="vehicle-number">01 / ALL TERRAIN</span>
+            <div class="vehicle-art vehicle-art-one"><span class="car-shape"></span></div>
+            <h3>Built to go further</h3>
+            <p>Capability for the everyday and the unexpected.</p>
+        </article>
+        <article class="vehicle-card">
+            <span class="vehicle-number">02 / REFINED DRIVE</span>
+            <div class="vehicle-art vehicle-art-two"><span class="car-shape"></span></div>
+            <h3>Space to settle in</h3>
+            <p>Comfort and confidence, wherever you are headed.</p>
+        </article>
+        <article class="vehicle-card">
+            <span class="vehicle-number">03 / YOUR NEXT MOVE</span>
+            <div class="vehicle-art vehicle-art-three"><span class="car-shape"></span></div>
+            <h3>Make it your own</h3>
+            <p>Our team is here to make the next step simple.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

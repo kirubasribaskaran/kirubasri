@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple To-Do</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      padding: 40px;
+    }
+
+    .app {
+      width: 400px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    input[type="text"] {
+      width: 72%;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .filters {
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      background-color: #eee;
+      border: none;
+      margin-right: 5px;
+      border-radius: 4px;
+    }
+
+    .filter-btn.active {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .delete-btn {
+      float: right;
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .clear-btn {
+      float: right;
+      padding: 4px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <h1>To-Do List</h1>
+
+    <input type="text" id="todo-input" placeholder="Add a new task...">
+    <button class="add-btn" onclick="addTodo()">Add</button>
+
+    <div class="filters">
+      <button class="filter-btn active" id="btn-all" onclick="setFilter('all')">All</button>
+      <button class="filter-btn" id="btn-active" onclick="setFilter('active')">Active</button>
+      <button class="filter-btn" id="btn-completed" onclick="setFilter('completed')">Completed</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <div class="footer">
+      <span id="items-left">0 items left</span>
+      <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+      <button class="restore-btn" onclick="restoretodo()">Restore</button>
+    </div>
+  </div>
+
+  <script>
+    var todos = [];
+    var currentFilter = "all";
+    var deletedTodos = [];
+
+    function addTodo() {
+      var input = document.getElementById("todo-input");
+      var text = input.value.trim();
+
+      if (text === "") {
+        return;
+      }
+
+      todos.push({
+        text: text,
+        completed: false
+      });
+
+      input.value = "";
+      showTodos();
+    }
+
+    function toggleTodo(index) {
+      todos[index].completed = !todos[index].completed;
+      showTodos();
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      showTodos();
+    }
+
+    function clearCompleted() {
+      var newList = [];
+      for (var i = 0; i < todos.length; i++) {
+        if (todos[i].completed === false) {
+          newList.push(todos[i]);
+        }
+      }
+      todos = newList;
+      showTodos();
+    }
+    function restoreTodo() {
+      for (var i = 0; i < deletedTodos.length; i++) {
+        todos.push(deletedTodos[i]);
+      }
+      deletedTodos = [];
+      showTodos();
+  }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+
+      document.getElementById("btn-all").className = "filter-btn";
+      document.getElementById("btn-active").className = "filter-btn";
+      document.getElementById("btn-completed").className = "filter-btn";
+      document.getElementById("btn-" + filter).className = "filter-btn active";
+
+      showTodos();
+    }
+
+    function showTodos() {
+      var list = document.getElementById("todo-list");
+      list.innerHTML = "";
+
+      var left = 0;
+
+      for (var i = 0; i < todos.length; i++) {
+        if (todos[i].completed === false) {
+          left++;
+        }
+
+        if (currentFilter === "active" && todos[i].completed === true) {
+          continue;
+        }
+        if (currentFilter === "completed" && todos[i].completed === false) {
+          continue;
+        }
+
+        var li = document.createElement("li");
+
+        var checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todos[i].completed;
+        checkbox.setAttribute("onclick", "toggleTodo(" + i + ")");
+
+        var span = document.createElement("span");
+        span.textContent = " " + todos[i].text;
+        if (todos[i].completed === true) {
+          span.className = "done";
+        }
+
+        var delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.className = "delete-btn";
+        delBtn.setAttribute("onclick", "deleteTodo(" + i + ")");
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      }
+
+      document.getElementById("items-left").textContent = left + " items left";
+    }
+  </script>
+
+</body>
+</html>
